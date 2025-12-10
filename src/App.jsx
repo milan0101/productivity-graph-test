@@ -5,6 +5,7 @@ import GraphB from './components/GraphB'
 import RequestModal from './components/RequestModal'
 import { rawGraphA5Min, rawGraphBHours } from './data'
 import { computeAggregatesFromSegments, computeGlobalDomain } from './utils'
+import Legend from './components/Legend'
 
 // helper split (same as before)
 function splitSegmentAndReplace(segments, targetId, reqStartISO, reqEndISO, newType) {
@@ -98,14 +99,13 @@ export default function App() {
       </header>
 
       <main style={{ maxWidth: 1100, margin: '24px auto' }}>
-        <section className="card">
-          <h2>Graph A — 5-minute intervals</h2>
-          <GraphA data={graphA5min} minMaxTimestamps={globalDomain} />
-        </section>
-
-        <section className="card" style={{ marginTop: 20 }}>
-          <h2>Graph B — timeline (click idle)</h2>
-          <GraphB hours={chartBAggregates} rawHours={graphBHours} onIdleClick={openRequestModal} minMaxTimestamps={globalDomain} />
+        <section className="card" style={{ padding: 24 }}>
+          <h2 style={{ marginBottom: 16 }}>Tracked Hours</h2>
+          <Legend />
+          <div style={{ display: 'flex', flexDirection: 'column', gap: 0 }}>
+            <GraphA data={graphA5min} minMaxTimestamps={globalDomain} />
+            <GraphB hours={chartBAggregates} rawHours={graphBHours} onIdleClick={openRequestModal} minMaxTimestamps={globalDomain} graphAData={graphA5min} />
+          </div>
         </section>
       </main>
 
